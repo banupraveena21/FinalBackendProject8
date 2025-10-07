@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{% static 'core/style.css' %}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url 'dashboard' %}">SchoolManagement</a>
+    <div class="navbar-nav">
+      <a class="nav-link" href="{% url 'student_list' %}">Students</a>
+      <a class="nav-link" href="{% url 'teacher_list' %}">Teachers</a>
+      <a class="nav-link" href="{% url 'course_list' %}">Courses</a>
+      <a class="nav-link" href="{% url 'exam_list' %}">Exams</a>
+      <a class="nav-link" href="{% url 'attendance_entry' %}">Attendance</a>
+      <a class="nav-link" href="{% url 'marks_entry' %}">Marks Entry</a>
+      <a class="nav-link" href="{% url 'parent_home' %}">Parent View</a>
+      <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+</nav>
+<div class="container mt-4">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Exams</h2>
+<table class="table table-bordered table-striped">
+  <thead class="table-warning">
+    <tr>
+      <th>#</th>
+      <th>Exam Name</th>
+      <th>Course</th>
+      <th>Teacher</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for exam in exams %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ exam.name }}</td>
+      <td>{{ exam.course.name }}</td>
+      <td>{{ exam.course.teacher.user.get_full_name }}</td>
+      <td>{{ exam.date }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center text-muted">No exams found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

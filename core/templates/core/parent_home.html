@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Parent Dashboard</h2>
+<p><strong>Student:</strong> {{ student.user.get_full_name }}</p>
+<p><strong>Total Attendance:</strong> {{ total_attendance }}</p>
+<p><strong>Present Count:</strong> {{ present_count }}</p>
+
+<h3>Marks</h3>
+<table class="table table-striped">
+  <thead>
+    <tr><th>Exam</th><th>Marks</th></tr>
+  </thead>
+  <tbody>
+    {% for m in marks %}
+    <tr>
+      <td>{{ m.exam.course.name }} - {{ m.exam.name }}</td>
+      <td>{{ m.marks_obtained }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Enter Marks</h2>
+<form method="post" class="row g-3 mb-4">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+<h3>Marks List</h3>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Exam</th>
+      <th>Marks</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in marks %}
+    <tr>
+      <td>{{ m.student.user.get_full_name }}</td>
+      <td>{{ m.exam.course.name }} - {{ m.exam.name }}</td>
+      <td>{{ m.marks_obtained }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

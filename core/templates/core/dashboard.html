@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row">
+  <div class="col-md-3">
+    <div class="card bg-info text-white p-3 mb-3">
+      <h5>Students</h5>
+      <h3>{{ num_students }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-success text-white p-3 mb-3">
+      <h5>Teachers</h5>
+      <h3>{{ num_teachers }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-warning text-white p-3 mb-3">
+      <h5>Courses</h5>
+      <h3>{{ num_courses }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-danger text-white p-3 mb-3">
+      <h5>Exams</h5>
+      <h3>{{ num_exams }}</h3>
+    </div>
+  </div>
+</div>
+{% endblock %}
